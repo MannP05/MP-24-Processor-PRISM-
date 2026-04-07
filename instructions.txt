@@ -1,0 +1,45 @@
+Mnemonic    Description                              What is does 
+─────────────────────────────────────────────────────────────────────
+SWAP        Swap contents of two registers           Single-cycle swap
+REV         Reverse all bits in register             Bit-reversal in 1 cycle
+POPCNT      Count number of 1-bits                   Used in real CPUs (x86)
+CLZ         Count leading zeros                      Used in ARM
+MUL         8-bit multiply (low byte result)         Shows you can do it
+ROR/ROL     Rotate right/left                        Classic but satisfying
+SLT         Set if less than                         Needed for comparisons
+ABS         Absolute value in 1 cycle                Not common in simple ISAs
+MAX         Rd = max(Rs1, Rs2)                       RISC-V has this now
+MIN         Rd = min(Rs1, Rs2)                       Same — very modern
+MIRROR      Swap nibbles (upper 4 ↔ lower 4)        Unique!
+ENC         Simple XOR cipher with key register      "Encryption" instruction
+RNG         Load pseudo-random number into Rd        LFSR-based, very fun
+SEG7        Convert 4-bit value to 7-segment code    Great for FPGA demo!
+
+
+Need 
+
+Category        Mnemonic    Description                  Type
+──────────────────────────────────────────────────────────────
+Arithmetic      ADD         Rd = Rs1 + Rs2               R
+                ADDI        Rd = Rs1 + imm               I
+                SUB         Rd = Rs1 - Rs2               R
+
+Logic           AND         Rd = Rs1 & Rs2               R
+                OR          Rd = Rs1 | Rs2               R
+                XOR         Rd = Rs1 ^ Rs2               R
+                NOT         Rd = ~Rs1                    R
+                ANDI        Rd = Rs1 & imm               I
+
+Shift           SLL         Shift left logical           R
+                SRL         Shift right logical          R
+
+Memory          LW          Rd = Mem[Rs1 + imm]          I
+                SW          Mem[Rs1 + imm] = Rd          I
+
+Control         BEQ         Branch if equal              J
+                BNE         Branch if not equal          J
+                JMP         Jump to address              J
+
+System          NOP         No operation                 R
+                HALT        Stop processor               R
+                LUI         Load upper immediate         I
